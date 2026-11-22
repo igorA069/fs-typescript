@@ -1,11 +1,30 @@
-interface CoursePart {
+interface CoursePartBase {
   name: string;
   exerciseCount: number;
 }
 
-export type Course = Array<CoursePart>;
+interface CoursePartBasic extends CoursePartBase {
+  description: string;
+  kind: "basic";
+}
 
-export const Content = (props: { courseParts: Course }) => (
+interface CoursePartGroup extends CoursePartBase {
+  groupProjectCount: number;
+  kind: "group";
+}
+
+interface CoursePartBackground extends CoursePartBase {
+  description: string;
+  backgroundMaterial: string;
+  kind: "background";
+}
+
+export type CoursePart =
+  | CoursePartBasic
+  | CoursePartGroup
+  | CoursePartBackground;
+
+export const Content = (props: { courseParts: Array<CoursePart> }) => (
   <>
     <p>
       {props.courseParts[0].name} {props.courseParts[0].exerciseCount}
