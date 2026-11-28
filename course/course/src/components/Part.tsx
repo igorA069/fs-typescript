@@ -1,4 +1,5 @@
 import type { CoursePart } from "./Content";
+import { assertNever } from "../utils.tsx";
 
 const Part = (props: { coursePart: CoursePart }) => {
   let coursePartAttributes: Array<React.JSX.Element> = [];
@@ -17,6 +18,14 @@ const Part = (props: { coursePart: CoursePart }) => {
         <>{`project exercises ${props.coursePart.groupProjectCount}`}</>,
       );
       break;
+    case "special":
+      coursePartAttributes.push(<i>{props.coursePart.description}</i>);
+      coursePartAttributes.push(
+        <>required skills: {props.coursePart.requirements.join(", ")}</>,
+      );
+      break;
+    default:
+      assertNever(props.coursePart); // exhaustive type checking
   }
   return (
     <p>

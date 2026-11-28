@@ -23,10 +23,16 @@ interface CoursePartBackground extends CoursePartBaseWithDescription {
   kind: "background";
 }
 
+interface CoursePartSpecial extends CoursePartBaseWithDescription {
+  requirements: string[];
+  kind: "special";
+}
+
 export type CoursePart =
   | CoursePartBasic
   | CoursePartGroup
-  | CoursePartBackground;
+  | CoursePartBackground
+  | CoursePartSpecial;
 
 export const Content = (props: { courseParts: Array<CoursePart> }) => (
   <>
