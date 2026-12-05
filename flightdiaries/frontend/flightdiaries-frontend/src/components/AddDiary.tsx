@@ -21,9 +21,10 @@ const AddDiary = (props: {
 
   return (
     <form onSubmit={onSubmit}>
+      <h2>Add new entry</h2>
       <div>
         <label>
-          date:
+          date
           <input
             value={date}
             onChange={(event) => setDate(event.target.value)}
@@ -32,7 +33,7 @@ const AddDiary = (props: {
       </div>
       <div>
         <label>
-          weather:
+          weather
           <input
             value={weather}
             onChange={(event) => setWeather(event.target.value)}
@@ -41,7 +42,7 @@ const AddDiary = (props: {
       </div>
       <div>
         <label>
-          visibility:
+          visibility
           <input
             value={visibility}
             onChange={(event) => setVisibility(event.target.value)}
@@ -50,7 +51,7 @@ const AddDiary = (props: {
       </div>
       <div>
         <label>
-          comment:
+          comment
           <input
             value={comment}
             onChange={(event) => setComment(event.target.value)}
