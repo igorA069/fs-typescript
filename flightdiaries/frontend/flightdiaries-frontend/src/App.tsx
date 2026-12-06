@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
 import Diaries from "./components/Diaries.tsx";
+import Notification from "./components/Notification.tsx";
 
 // Backend / common types:
 import type {
@@ -72,9 +73,7 @@ const App = () => {
   return (
     <>
       <AddDiary handleAddDiary={handleAddDiary} />
-      {errorMessages.map((errorMessage) => (
-        <p style={{ color: "red" }}>{errorMessage}</p>
-      ))}
+      <Notification errorMessages={errorMessages} />
       <Diaries diaries={diaries} />
     </>
   );
