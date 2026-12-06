@@ -3,6 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
+import Diaries from "./components/Diaries.tsx";
 
 // Backend / common types:
 import type {
@@ -74,15 +75,7 @@ const App = () => {
       {errorMessages.map((errorMessage) => (
         <p style={{ color: "red" }}>{errorMessage}</p>
       ))}
-      <h2>Diary entries</h2>
-      <ul>
-        {diaries.map((diary) => (
-          <li key={diary.id}>
-            {diary.date}: weather: {diary.weather}, visibility:
-            {diary.visibility}
-          </li>
-        ))}
-      </ul>
+      <Diaries diaries={diaries} />
     </>
   );
 };
