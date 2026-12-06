@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 
-import type { AddDiaryCallback } from "./types";
+export type AddDiaryCallback = (
+  date: string,
+  weather: string,
+  visibility: string,
+  comment: string,
+) => void;
 
 const AddDiary = (props: {
   handleAddDiary: AddDiaryCallback;

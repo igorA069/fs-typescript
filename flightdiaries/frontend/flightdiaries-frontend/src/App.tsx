@@ -2,16 +2,13 @@ import axios from "axios";
 
 import { useEffect, useState } from "react";
 
-import AddDiary from "./components/AddDiary.tsx";
+import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
 
 // Backend / common types:
 import type {
   NonSensitiveDiaryEntry,
   DiaryEntry,
 } from "../../../backend/src/types.ts";
-
-// Frontend-only types:
-import type { AddDiaryCallback } from "./components/types.ts";
 
 interface ZodIssue {
   message: string;
