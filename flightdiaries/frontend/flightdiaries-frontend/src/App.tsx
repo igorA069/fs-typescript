@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
 import Diaries from "./components/Diaries.tsx";
-import Notification from "./components/Notification.tsx";
+import useNotification from "./components/useNotification.tsx";
 
 // Backend / common types:
 import type {
@@ -23,13 +23,14 @@ interface ZodErrorResponse {
 
 const App = () => {
   const [diaries, setDiaries] = useState<NonSensitiveDiaryEntry[]>([]);
-  const [errorMessages, setErrorMessages] = useState<string[]>([]);
 
   useEffect(() => {
     axios
       .get<NonSensitiveDiaryEntry[]>("/api/diaries")
       .then((response) => setDiaries(response.data));
   }, []);
+
+  const { notificationComponent, setNotification } = useNotification();
 
   const parseError = (error: unknown): string[] => {
     let result = ["Unknown error"];
@@ -59,21 +60,14 @@ const App = () => {
       })
       .then((response) => setDiaries(diaries.concat(response.data)))
       .catch((error) => {
-        displayErrors(parseError(error));
+        setNotification(parseError(error));
       });
-  };
-
-  const displayErrors = (input: string[]): void => {
-    setErrorMessages(input);
-    setTimeout(() => {
-      setErrorMessages([]);
-    }, 5000);
   };
 
   return (
     <>
       <AddDiary handleAddDiary={handleAddDiary} />
-      <Notification errorMessages={errorMessages} />
+      {notificationComponent}
       <Diaries diaries={diaries} />
     </>
   );
