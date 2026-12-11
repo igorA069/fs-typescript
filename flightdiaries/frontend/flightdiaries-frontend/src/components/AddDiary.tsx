@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Visibility, Weather } from "../../../../backend/src/types";
 
 export type AddDiaryCallback = (
   date: string,
@@ -34,28 +35,44 @@ const AddDiary = (props: {
         <label>
           date
           <input
+            type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
+            required={true}
           ></input>
         </label>
       </div>
       <div>
-        <label>
-          weather
-          <input
-            value={weather}
-            onChange={(event) => setWeather(event.target.value)}
-          ></input>
-        </label>
+        weather:{" "}
+        {Object.values(Weather).map((element) => (
+          <label>
+            {element}
+            <input
+              type="radio"
+              name="weather"
+              value={element}
+              checked={weather === element}
+              onChange={(event) => setWeather(event.target.value)}
+              required={true}
+            />
+          </label>
+        ))}
       </div>
       <div>
-        <label>
-          visibility
-          <input
-            value={visibility}
-            onChange={(event) => setVisibility(event.target.value)}
-          ></input>
-        </label>
+        visibility:{" "}
+        {Object.values(Visibility).map((element) => (
+          <label>
+            {element}
+            <input
+              type="radio"
+              name="visibility"
+              value={element}
+              checked={visibility === element}
+              onChange={(event) => setVisibility(event.target.value)}
+              required={true}
+            />
+          </label>
+        ))}
       </div>
       <div>
         <label>
