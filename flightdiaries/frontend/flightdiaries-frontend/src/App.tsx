@@ -1,10 +1,8 @@
-import axios from "axios";
-
 import { useEffect, useState } from "react";
 
 // Backend / common types:
 import type { NonSensitiveDiaryEntry } from "../../../backend/src/types.ts";
-import { addDiary } from "./services/diaryService.ts";
+import { getDiaries, addDiary } from "./services/diaryService.ts";
 
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
 import Diaries from "./components/Diaries.tsx";
@@ -14,9 +12,13 @@ const App = () => {
   const [diaries, setDiaries] = useState<NonSensitiveDiaryEntry[]>([]);
 
   useEffect(() => {
-    axios
-      .get<NonSensitiveDiaryEntry[]>("/api/diaries")
-      .then((response) => setDiaries(response.data));
+    getDiaries().then((result) => {
+      if (result.success) {
+        setDiaries(result.data);
+      } else {
+        setNotification(result.error);
+      }
+    });
   }, []);
 
   const { notificationComponent, setNotification } = useNotification();

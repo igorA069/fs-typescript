@@ -2,7 +2,10 @@ import axios from "axios";
 
 import { z } from "zod";
 
-import type { DiaryEntry } from "../../../../backend/src/types.ts";
+import type {
+  DiaryEntry,
+  NonSensitiveDiaryEntry,
+} from "../../../../backend/src/types.ts";
 
 const ZodErrorResponseSchema = z.object({
   error: z.array(
@@ -28,10 +31,10 @@ const parseError = (error: unknown): string[] => {
   return ["Unknown error"];
 };
 
-type AddDiaryReturnValue =
+type DiaryServiceReturnValue<DataType> =
   | {
       success: true;
-      data: DiaryEntry;
+      data: DataType;
     }
   | {
       success: false;
@@ -43,7 +46,7 @@ export const addDiary = async (
   weather: string,
   visibility: string,
   comment: string,
-): Promise<AddDiaryReturnValue> => {
+): Promise<DiaryServiceReturnValue<DiaryEntry>> => {
   try {
     return {
       success: true,
@@ -55,6 +58,22 @@ export const addDiary = async (
           comment: comment,
         })
       ).data,
+    };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      error: parseError(error),
+    };
+  }
+};
+
+export const getDiaries = async (): Promise<
+  DiaryServiceReturnValue<NonSensitiveDiaryEntry[]>
+> => {
+  try {
+    return {
+      success: true,
+      data: (await axios.get<NonSensitiveDiaryEntry[]>("/api/diaries")).data,
     };
   } catch (error: unknown) {
     return {
