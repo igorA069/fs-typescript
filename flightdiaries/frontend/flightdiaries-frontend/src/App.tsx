@@ -2,24 +2,13 @@ import axios from "axios";
 
 import { useEffect, useState } from "react";
 
+// Backend / common types:
+import type { NonSensitiveDiaryEntry } from "../../../backend/src/types.ts";
+import { addDiary } from "./services/diaryService.ts";
+
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
 import Diaries from "./components/Diaries.tsx";
 import useNotification from "./components/useNotification.tsx";
-
-// Backend / common types:
-import type {
-  NonSensitiveDiaryEntry,
-  DiaryEntry,
-} from "../../../backend/src/types.ts";
-
-interface ZodIssue {
-  message: string;
-  path: string[];
-}
-
-interface ZodErrorResponse {
-  error: Array<ZodIssue>;
-}
 
 const App = () => {
   const [diaries, setDiaries] = useState<NonSensitiveDiaryEntry[]>([]);
@@ -32,36 +21,18 @@ const App = () => {
 
   const { notificationComponent, setNotification } = useNotification();
 
-  const parseError = (error: unknown): string[] => {
-    let result = ["Unknown error"];
-    if (axios.isAxiosError<ZodErrorResponse>(error) && error.response != null) {
-      return error.response.data.error.map(
-        (issue) => `${issue.path}: ${issue.message}`,
-      );
-    }
-    if (error instanceof Error && error.message != null) {
-      return [error.message];
-    }
-    return result;
-  };
-
-  const handleAddDiary: AddDiaryCallback = (
+  const handleAddDiary: AddDiaryCallback = async (
     date: string,
     weather: string,
     visibility: string,
     comment: string,
-  ) => {
-    axios
-      .post<DiaryEntry>("/api/diaries", {
-        weather: weather,
-        visibility: visibility,
-        date: date,
-        comment: comment,
-      })
-      .then((response) => setDiaries(diaries.concat(response.data)))
-      .catch((error) => {
-        setNotification(parseError(error));
-      });
+  ): Promise<void> => {
+    const result = await addDiary(date, weather, visibility, comment);
+    if (result.success) {
+      setDiaries(diaries.concat(result.data));
+    } else {
+      setNotification(result.error);
+    }
   };
 
   return (
