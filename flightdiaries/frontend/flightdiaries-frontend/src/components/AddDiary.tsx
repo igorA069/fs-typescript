@@ -1,31 +1,33 @@
 import React, { useState } from "react";
-import { Visibility, Weather } from "../../../../backend/src/types";
 
-export type AddDiaryCallback = (
-  date: string,
-  weather: string,
-  visibility: string,
-  comment: string,
-) => Promise<boolean>;
+import { Visibility, Weather } from "../../../../backend/src/types";
+import { type NewDiaryEntry } from "../../../../backend/src/types";
+
+export type AddDiaryCallback = (newDiary: NewDiaryEntry) => Promise<boolean>;
 
 const AddDiary = (props: {
   handleAddDiary: AddDiaryCallback;
 }): React.JSX.Element => {
   const [date, setDate] = useState<string>("");
-  const [weather, setWeather] = useState<string>("");
-  const [visibility, setVisibility] = useState<string>("");
+  const [weather, setWeather] = useState<Weather | "">("");
+  const [visibility, setVisibility] = useState<Visibility | "">("");
   const [comment, setComment] = useState<string>("");
 
   const onSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    props.handleAddDiary(date, weather, visibility, comment).then((success) => {
-      if (success) {
-        setDate("");
-        setWeather("");
-        setVisibility("");
-        setComment("");
-      }
-    });
+    if (weather === "" || visibility === "") {
+      return; // this should not happen due to the input restriction via radio buttons
+    }
+    props
+      .handleAddDiary({ date, weather, visibility, comment })
+      .then((success) => {
+        if (success) {
+          setDate("");
+          setWeather("");
+          setVisibility("");
+          setComment("");
+        }
+      });
   };
 
   return (
@@ -52,7 +54,7 @@ const AddDiary = (props: {
               name="weather"
               value={element}
               checked={weather === element}
-              onChange={(event) => setWeather(event.target.value)}
+              onChange={() => setWeather(element)}
               required={true}
             />
           </label>
@@ -68,7 +70,7 @@ const AddDiary = (props: {
               name="visibility"
               value={element}
               checked={visibility === element}
-              onChange={(event) => setVisibility(event.target.value)}
+              onChange={() => setVisibility(element)}
               required={true}
             />
           </label>

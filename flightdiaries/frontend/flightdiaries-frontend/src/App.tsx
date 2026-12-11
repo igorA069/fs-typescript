@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
 // Backend / common types:
-import type { NonSensitiveDiaryEntry } from "../../../backend/src/types.ts";
+import type {
+  NonSensitiveDiaryEntry,
+  NewDiaryEntry,
+} from "../../../backend/src/types.ts";
 import { getDiaries, addDiary } from "./services/diaryService.ts";
 
 import AddDiary, { type AddDiaryCallback } from "./components/AddDiary.tsx";
@@ -24,12 +27,9 @@ const App = () => {
   const { notificationComponent, setNotification } = useNotification();
 
   const handleAddDiary: AddDiaryCallback = async (
-    date: string,
-    weather: string,
-    visibility: string,
-    comment: string,
+    newDiary: NewDiaryEntry,
   ): Promise<boolean> => {
-    const result = await addDiary(date, weather, visibility, comment);
+    const result = await addDiary(newDiary);
     if (result.success) {
       setDiaries(diaries.concat(result.data));
       return true;

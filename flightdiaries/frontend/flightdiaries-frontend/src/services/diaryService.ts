@@ -5,6 +5,7 @@ import { z } from "zod";
 import type {
   DiaryEntry,
   NonSensitiveDiaryEntry,
+  NewDiaryEntry,
 } from "../../../../backend/src/types.ts";
 
 const ZodErrorResponseSchema = z.object({
@@ -42,20 +43,17 @@ type DiaryServiceReturnValue<DataType> =
     };
 
 export const addDiary = async (
-  date: string,
-  weather: string,
-  visibility: string,
-  comment: string,
+  newDiary: NewDiaryEntry,
 ): Promise<DiaryServiceReturnValue<DiaryEntry>> => {
   try {
     return {
       success: true,
       data: (
         await axios.post<DiaryEntry>("/api/diaries", {
-          weather: weather,
-          visibility: visibility,
-          date: date,
-          comment: comment,
+          weather: newDiary.weather,
+          visibility: newDiary.visibility,
+          date: newDiary.date,
+          comment: newDiary.comment,
         })
       ).data,
     };
