@@ -45,7 +45,7 @@ const AddDiary = (props: {
       <div>
         weather:{" "}
         {Object.values(Weather).map((element) => (
-          <label>
+          <label key={element}>
             {element}
             <input
               type="radio"
@@ -61,7 +61,7 @@ const AddDiary = (props: {
       <div>
         visibility:{" "}
         {Object.values(Visibility).map((element) => (
-          <label>
+          <label key={element}>
             {element}
             <input
               type="radio"
