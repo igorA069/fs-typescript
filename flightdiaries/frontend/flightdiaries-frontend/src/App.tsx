@@ -28,12 +28,14 @@ const App = () => {
     weather: string,
     visibility: string,
     comment: string,
-  ): Promise<void> => {
+  ): Promise<boolean> => {
     const result = await addDiary(date, weather, visibility, comment);
     if (result.success) {
       setDiaries(diaries.concat(result.data));
+      return true;
     } else {
       setNotification(result.error);
+      return false;
     }
   };
 

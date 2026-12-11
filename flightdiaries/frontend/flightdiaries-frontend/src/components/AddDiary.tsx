@@ -5,7 +5,7 @@ export type AddDiaryCallback = (
   weather: string,
   visibility: string,
   comment: string,
-) => void;
+) => Promise<boolean>;
 
 const AddDiary = (props: {
   handleAddDiary: AddDiaryCallback;
@@ -17,11 +17,14 @@ const AddDiary = (props: {
 
   const onSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    props.handleAddDiary(date, weather, visibility, comment);
-    setDate("");
-    setWeather("");
-    setVisibility("");
-    setComment("");
+    props.handleAddDiary(date, weather, visibility, comment).then((success) => {
+      if (success) {
+        setDate("");
+        setWeather("");
+        setVisibility("");
+        setComment("");
+      }
+    });
   };
 
   return (
