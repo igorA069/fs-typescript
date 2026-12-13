@@ -30,6 +30,10 @@ router.post(
   },
 );
 
+router.get("/:id", (req, res: Response<Patient>) => {
+  res.json(patientsService.getPatient(req.params.id));
+});
+
 router.use(errorHandler);
 
 export default router;

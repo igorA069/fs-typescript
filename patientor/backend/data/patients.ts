@@ -1,6 +1,6 @@
 import { type Patient } from "../src/types.ts";
 
-const data: Array<Patient> = [
+const rawData: Array<Omit<Patient, "entries">> = [
   {
     id: "d2773336-f723-11e9-8f0b-362b9e155667",
     name: "John McClane",
@@ -42,5 +42,7 @@ const data: Array<Patient> = [
     occupation: "Digital evangelist",
   },
 ];
+
+const data: Patient[] = rawData.map((patient) => ({ ...patient, entries: [] }));
 
 export default data;

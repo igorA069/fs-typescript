@@ -6,6 +6,8 @@ export interface Diagnosis {
   latin?: string;
 }
 
+const EntrySchema = z.object({});
+
 // used for validation of new patient data received via HTTP request:
 export const NewPatientSchema = z.object({
   name: z.string(),
@@ -13,6 +15,7 @@ export const NewPatientSchema = z.object({
   ssn: z.string(),
   gender: z.enum(["male", "female", "other"]),
   occupation: z.string(),
+  entries: z.array(EntrySchema),
 });
 
 export type NewPatient = z.infer<typeof NewPatientSchema>;
@@ -21,7 +24,7 @@ export interface Patient extends NewPatient {
   id: string;
 }
 
-export type NonSensitivePatient = Omit<Patient, "ssn">;
+export type NonSensitivePatient = Omit<Patient, "ssn" | "entries">;
 
 export interface ErrorResponse {
   error: string | z.core.$ZodIssue[];

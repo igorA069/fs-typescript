@@ -10,7 +10,7 @@ const getEntries = (): Array<Patient> => {
 const getNonSensitiveEntries = (): Array<NonSensitivePatient> => {
   return patients.map((patient) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { ssn, ...rest } = patient;
+    const { ssn, entries, ...rest } = patient;
     return rest;
   });
 };
@@ -21,8 +21,14 @@ const add = (patient: NewPatient): Patient => {
   return newPatient;
 };
 
+const getPatient = (id: string): Patient | undefined => {
+  const lookupResult = patients.find((patient) => patient.id === id);
+  return lookupResult;
+};
+
 export default {
   getEntries,
   getNonSensitiveEntries,
+  getPatient,
   add,
 };
