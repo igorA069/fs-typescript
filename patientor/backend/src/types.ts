@@ -6,6 +6,8 @@ const DiagnosisSchema = z.object({
   latin: z.optional(z.string()),
 });
 
+export type Diagnosis = z.infer<typeof DiagnosisSchema>;
+
 const BaseEntrySchema = z.object({
   id: z.string(),
   description: z.string(),
@@ -53,12 +55,22 @@ const EntrySchema = z.discriminatedUnion("type", [
   OccupationalHealthcareEntrySchema,
 ]);
 
+export const Gender = {
+  Male: "male",
+  Female: "female",
+  Other: "other",
+} as const;
+
+const GenderSchema = z.enum(Gender);
+
+export type Gender = z.infer<typeof GenderSchema>;
+
 // used for validation of new patient data received via HTTP request:
 export const NewPatientSchema = z.object({
   name: z.string(),
   dateOfBirth: z.iso.date(),
   ssn: z.string(),
-  gender: z.enum(["male", "female", "other"]),
+  gender: GenderSchema,
   occupation: z.string(),
   entries: z.array(EntrySchema).default([]),
 });
