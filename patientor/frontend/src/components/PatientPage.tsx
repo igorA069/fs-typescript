@@ -37,10 +37,28 @@ const PatientPage = () => {
           {patient.name} {genderIcon}
         </Typography>
 
-        <Typography variant="body2" component="div">
+        <Typography variant="body2" component="div" gutterBottom={true}>
           ssn: {patient.ssn} <br />
           occupation: {patient.occupation} <br />
           date of birth: {patient.dateOfBirth} <br />
+        </Typography>
+
+        <Typography variant="h6" component="div" gutterBottom={true}>
+          entries
+        </Typography>
+
+        <Typography variant="body2" component="div" gutterBottom={true}>
+          {patient.entries.map((entry) => (
+            <div key={entry.id}>
+              {entry.date}: {entry.description}
+              <br />
+              <ul>
+                {entry.diagnosisCodes?.map((code) => (
+                  <li key={code}>{code}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </Typography>
       </div>
     );
