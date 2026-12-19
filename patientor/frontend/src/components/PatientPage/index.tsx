@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 
 import { useParams } from "react-router-dom";
 
-import patientService from "../services/patientsService.ts";
-import type { Diagnosis, Patient } from "../types.ts";
+import patientService from "../../services/patientsService.ts";
+import type { Diagnosis, Patient } from "../../types.ts";
 
 import { Female, Male, Transgender } from "@mui/icons-material";
 import { Typography } from "@mui/material";
+
+import Entry from "./Entry.tsx";
 
 const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
   const [patient, setPatient] = useState<Patient | null>(null);
@@ -31,16 +33,6 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
       // use default value
     }
 
-    const diagnosisCodeToName = (code: string): string => {
-      const lookupResult = diagnoses.find(
-        (diagnosis) => diagnosis.code === code,
-      );
-      if (lookupResult != null) {
-        return lookupResult.name;
-      }
-      return "Unknown code";
-    };
-
     return (
       <div>
         <Typography variant="h5" component="div" gutterBottom={true}>
@@ -59,17 +51,7 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
 
         <Typography variant="body2" component="div" gutterBottom={true}>
           {patient.entries.map((entry) => (
-            <div key={entry.id}>
-              {entry.date}: {entry.description}
-              <br />
-              <ul>
-                {entry.diagnosisCodes?.map((code) => (
-                  <li key={code}>
-                    {code} {diagnosisCodeToName(code)}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Entry entry={entry} diagnoses={diagnoses} />
           ))}
         </Typography>
       </div>

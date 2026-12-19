@@ -10,7 +10,7 @@ import patientService from "./services/patientsService.ts";
 import diagnosesService from "./services/diagnosesService.ts";
 
 import PatientListPage from "./components/PatientListPage";
-import PatientPage from "./components/PatientPage.tsx";
+import PatientPage from "./components/PatientPage/index.tsx";
 
 const App = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
