@@ -31,6 +31,16 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
       // use default value
     }
 
+    const diagnosisCodeToName = (code: string): string => {
+      const lookupResult = diagnoses.find(
+        (diagnosis) => diagnosis.code === code,
+      );
+      if (lookupResult != null) {
+        return lookupResult.name;
+      }
+      return "Unknown code";
+    };
+
     return (
       <div>
         <Typography variant="h5" component="div" gutterBottom={true}>
@@ -54,7 +64,9 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
               <br />
               <ul>
                 {entry.diagnosisCodes?.map((code) => (
-                  <li key={code}>{code}</li>
+                  <li key={code}>
+                    {code} {diagnosisCodeToName(code)}
+                  </li>
                 ))}
               </ul>
             </div>
