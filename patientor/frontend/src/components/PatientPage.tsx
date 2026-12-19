@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 
 import { useParams } from "react-router-dom";
 
-import patientService from "../services/patients.ts";
-import { type Patient } from "../types";
+import patientService from "../services/patientsService.ts";
+import type { Diagnosis, Patient } from "../types.ts";
 
 import { Female, Male, Transgender } from "@mui/icons-material";
 import { Typography } from "@mui/material";
 
-const PatientPage = () => {
+const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
   const [patient, setPatient] = useState<Patient | null>(null);
 
   const params = useParams();

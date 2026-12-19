@@ -10,7 +10,8 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 
-import { PatientFormValues, Gender } from "../../types";
+import type { PatientFormValues } from "../../types.ts";
+import { Gender } from "../../types.ts";
 
 interface Props {
   onCancel: () => void;

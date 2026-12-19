@@ -4,14 +4,17 @@ import { BrowserRouter as Router, Route, Link, Routes } from "react-router-dom";
 import { Button, Divider, Container, Typography } from "@mui/material";
 
 import { apiBaseUrl } from "./constants";
-import { Patient } from "./types";
+import type { Diagnosis, Patient } from "./types.ts";
 
-import patientService from "./services/patients";
+import patientService from "./services/patientsService.ts";
+import diagnosesService from "./services/diagnosesService.ts";
+
 import PatientListPage from "./components/PatientListPage";
 import PatientPage from "./components/PatientPage.tsx";
 
 const App = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
+  const [diagnoses, setDiagnoses] = useState<Diagnosis[]>([]);
 
   useEffect(() => {
     void axios.get<void>(`${apiBaseUrl}/ping`);
@@ -21,6 +24,8 @@ const App = () => {
       setPatients(patients);
     };
     void fetchPatientList();
+
+    diagnosesService.getAll().then((result) => setDiagnoses(result));
   }, []);
 
   return (
@@ -44,7 +49,10 @@ const App = () => {
                 />
               }
             />
-            <Route path="/patients/:id" element={<PatientPage />} />
+            <Route
+              path="/patients/:id"
+              element={<PatientPage diagnoses={diagnoses} />}
+            />
           </Routes>
         </Container>
       </Router>

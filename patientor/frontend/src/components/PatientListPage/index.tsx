@@ -12,12 +12,12 @@ import {
 } from "@mui/material";
 import axios from "axios";
 
-import { PatientFormValues, Patient } from "../../types";
+import type { PatientFormValues, Patient } from "../../types.ts";
 import AddPatientModal from "../AddPatientModal";
 
 import HealthRatingBar from "../HealthRatingBar";
 
-import patientService from "../../services/patients";
+import patientService from "../../services/patientsService";
 
 interface Props {
   patients: Patient[];

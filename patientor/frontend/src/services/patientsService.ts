@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Patient, PatientFormValues } from "../types";
+import type { Patient, PatientFormValues } from "../types.ts";
 
 import { apiBaseUrl } from "../constants";
 
