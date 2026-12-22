@@ -6,7 +6,7 @@ import patientService from "../../services/patientsService.ts";
 import type { Diagnosis, Patient } from "../../types.ts";
 
 import { Female, Male, Transgender } from "@mui/icons-material";
-import { Typography } from "@mui/material";
+import { Typography, Stack } from "@mui/material";
 
 import Entry from "./Entry.tsx";
 
@@ -50,9 +50,11 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
         </Typography>
 
         <Typography variant="body2" component="div" gutterBottom={true}>
-          {patient.entries.map((entry) => (
-            <Entry entry={entry} diagnoses={diagnoses} />
-          ))}
+          <Stack spacing={3}>
+            {patient.entries.map((entry) => (
+              <Entry entry={entry} diagnoses={diagnoses} key={entry.id} />
+            ))}
+          </Stack>
         </Typography>
       </div>
     );

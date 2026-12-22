@@ -16,7 +16,7 @@ const BaseEntrySchema = z.object({
   diagnosisCodes: z.optional(z.array(DiagnosisSchema.shape.code)),
 });
 
-const HealthCheckRating = {
+export const HealthCheckRating = {
   Healthy: 0,
   LowRisk: 1,
   HighRisk: 2,
@@ -24,6 +24,8 @@ const HealthCheckRating = {
 } as const;
 
 const HealthCheckRatingSchema = z.enum(HealthCheckRating);
+
+export type HealthCheckRating = z.infer<typeof HealthCheckRatingSchema>;
 
 const HealthCheckEntrySchema = BaseEntrySchema.extend({
   type: z.literal("HealthCheck"),
@@ -54,6 +56,8 @@ const EntrySchema = z.discriminatedUnion("type", [
   HospitalEntrySchema,
   OccupationalHealthcareEntrySchema,
 ]);
+
+export type Entry = z.infer<typeof EntrySchema>;
 
 export const Gender = {
   Male: "male",
