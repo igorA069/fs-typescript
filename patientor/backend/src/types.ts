@@ -55,6 +55,16 @@ const EntrySchema = z.discriminatedUnion("type", [
   OccupationalHealthcareEntrySchema,
 ]);
 
+export type Entry = z.infer<typeof EntrySchema>;
+
+export const NewEntrySchema = z.discriminatedUnion("type", [
+  HealthCheckEntrySchema.omit({ id: true }),
+  HospitalEntrySchema.omit({ id: true }),
+  OccupationalHealthcareEntrySchema.omit({ id: true }),
+]);
+
+export type NewEntry = z.infer<typeof NewEntrySchema>;
+
 export const Gender = {
   Male: "male",
   Female: "female",

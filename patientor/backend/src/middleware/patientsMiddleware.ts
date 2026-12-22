@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 
 import { z } from "zod";
 
-import { NewPatientSchema } from "../types.ts";
+import { NewEntrySchema, NewPatientSchema } from "../types.ts";
 
 export const newPatientParser = (
   req: Request,
@@ -14,6 +14,20 @@ export const newPatientParser = (
     next();
   } catch (e) {
     next(e);
+  }
+};
+
+export const newPatientEntryParser = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
+  const parseResult = NewEntrySchema.safeParse(req.body);
+  if (parseResult.success) {
+    req.body = parseResult.data;
+    next();
+  } else {
+    next(parseResult.error);
   }
 };
 
