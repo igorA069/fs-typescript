@@ -9,6 +9,7 @@ import { Female, Male, Transgender } from "@mui/icons-material";
 import { Typography, Stack } from "@mui/material";
 
 import Entry from "./Entry.tsx";
+import CreateEntry from "./CreateEntry.tsx";
 
 const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
   const [patient, setPatient] = useState<Patient | null>(null);
@@ -56,6 +57,8 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
             ))}
           </Stack>
         </Typography>
+
+        <CreateEntry />
       </div>
     );
   }
