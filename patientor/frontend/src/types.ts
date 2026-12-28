@@ -59,6 +59,12 @@ const EntrySchema = z.discriminatedUnion("type", [
 
 export type Entry = z.infer<typeof EntrySchema>;
 
+type DiscriminativeUnionOmit<T, K extends keyof T> = T extends unknown
+  ? Omit<T, K>
+  : never;
+
+export type NewEntry = DiscriminativeUnionOmit<Entry, "id">;
+
 export const Gender = {
   Male: "male",
   Female: "female",

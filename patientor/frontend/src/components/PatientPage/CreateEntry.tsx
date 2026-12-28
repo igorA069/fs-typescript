@@ -1,17 +1,69 @@
 import { useState } from "react";
 
-import { Paper, Typography, Stack, TextField, Button } from "@mui/material";
+import patientsService from "../../services/patientsService";
 
-const CreateEntry = () => {
+import { Entry, HealthCheckRating } from "../../types";
+
+import {
+  Paper,
+  Typography,
+  Stack,
+  TextField,
+  Button,
+  MenuItem,
+  Alert,
+} from "@mui/material";
+
+const CreateEntry = ({
+  patientId,
+  handleAdd,
+}: {
+  patientId: string;
+  handleAdd: (entry: Entry) => void;
+}) => {
   const [date, setDate] = useState("");
   const [description, setDescription] = useState("");
   const [specialist, setSpecialist] = useState("");
-  const [rating, setRating] = useState("");
+  const [healthCheckRating, setHealthCheckRating] = useState<HealthCheckRating>(
+    Object.values(HealthCheckRating)[0],
+  );
   const [diagnosisCodes, setDiagnosisCodes] = useState("");
 
-  const onAdd = (event: React.SubmitEvent) => {
+  const [isError, setIsError] = useState(false);
+  const [notificationText, setNotificationText] = useState("");
+
+  const showNotification = (text: string, isSuccess: boolean): void => {
+    setIsError(!isSuccess);
+    setNotificationText(text);
+    setTimeout(() => {
+      setNotificationText("");
+    }, 3000);
+  };
+
+  const onAdd = async (event: React.SubmitEvent) => {
     event.preventDefault();
-    // TODO
+
+    try {
+      const entry = await patientsService.addEntry(patientId, {
+        date,
+        description,
+        specialist,
+        diagnosisCodes: diagnosisCodes.split(","),
+        healthCheckRating,
+        type: "HealthCheck",
+      });
+      setDate("");
+      setDescription("");
+      setSpecialist("");
+      setHealthCheckRating(Object.values(HealthCheckRating)[0]);
+      setDiagnosisCodes("");
+
+      showNotification("Entry successfully added", true);
+
+      handleAdd(entry);
+    } catch (e) {
+      showNotification(String(e), false); // TODO: improve error handling
+    }
   };
 
   return (
@@ -21,6 +73,11 @@ const CreateEntry = () => {
           New HealthCheck Entry
         </Typography>
         <Stack>
+          {notificationText !== "" && (
+            <Alert severity={isError ? "error" : "success"}>
+              {notificationText}
+            </Alert>
+          )}
           <TextField
             value={date}
             onChange={(event) => setDate(event.target.value)}
@@ -46,13 +103,24 @@ const CreateEntry = () => {
             size="small"
           />
           <TextField
-            value={rating}
-            onChange={(event) => setRating(event.target.value)}
+            value={healthCheckRating}
+            onChange={(event) =>
+              setHealthCheckRating(
+                parseInt(event.target.value) as HealthCheckRating,
+              )
+            }
             required
-            label="Health Check Rating (0-3)"
+            select
+            label="Health Check Rating"
             sx={{ m: 1 }}
             size="small"
-          />
+          >
+            {Object.values(HealthCheckRating).map((element) => (
+              <MenuItem key={element} value={element}>
+                {element}
+              </MenuItem>
+            ))}
+          </TextField>
           <TextField
             value={diagnosisCodes}
             onChange={(event) => setDiagnosisCodes(event.target.value)}

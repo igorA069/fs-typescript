@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import patientService from "../../services/patientsService.ts";
-import type { Diagnosis, Patient } from "../../types.ts";
+import type { Diagnosis, Entry, Patient } from "../../types.ts";
 
 import { Female, Male, Transgender } from "@mui/icons-material";
 import { Typography, Stack } from "@mui/material";
 
-import Entry from "./Entry.tsx";
+import EntryDisplay from "./Entry.tsx";
 import CreateEntry from "./CreateEntry.tsx";
 
 const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
@@ -25,6 +25,10 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
   if (!patient) {
     return "Patient not found";
   } else {
+    const handleAddEntry = (entry: Entry): void => {
+      setPatient({ ...patient, entries: patient.entries.concat(entry) });
+    };
+
     let genderIcon = <Transgender />;
     if (patient.gender === "male") {
       genderIcon = <Male />;
@@ -53,12 +57,16 @@ const PatientPage = ({ diagnoses }: { diagnoses: Diagnosis[] }) => {
         <Typography variant="body2" component="div" gutterBottom={true}>
           <Stack spacing={3}>
             {patient.entries.map((entry) => (
-              <Entry entry={entry} diagnoses={diagnoses} key={entry.id} />
+              <EntryDisplay
+                entry={entry}
+                diagnoses={diagnoses}
+                key={entry.id}
+              />
             ))}
           </Stack>
         </Typography>
 
-        <CreateEntry />
+        <CreateEntry patientId={patient.id} handleAdd={handleAddEntry} />
       </div>
     );
   }
