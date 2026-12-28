@@ -48,7 +48,7 @@ const CreateEntry = ({
         date,
         description,
         specialist,
-        diagnosisCodes: diagnosisCodes.split(","),
+        diagnosisCodes: diagnosisCodes.split(/\s*,\s*/),
         healthCheckRating,
         type: "HealthCheck",
       });
