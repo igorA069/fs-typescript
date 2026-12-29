@@ -92,3 +92,7 @@ export interface Patient extends NewPatient {
 }
 
 export type PatientFormValues = Omit<Patient, "id" | "entries">;
+
+export const ZodErrorSchema = z.object({
+  error: z.array(z.object({ message: z.string(), path: z.array(z.string()) })),
+});

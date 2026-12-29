@@ -43,15 +43,15 @@ const CreateEntry = ({
   const onAdd = async (event: React.SubmitEvent) => {
     event.preventDefault();
 
-    try {
-      const entry = await patientsService.addEntry(patientId, {
-        date,
-        description,
-        specialist,
-        diagnosisCodes: diagnosisCodes.split(/\s*,\s*/),
-        healthCheckRating,
-        type: "HealthCheck",
-      });
+    const result = await patientsService.addEntry(patientId, {
+      date,
+      description,
+      specialist,
+      diagnosisCodes: diagnosisCodes.split(/\s*,\s*/),
+      healthCheckRating,
+      type: "HealthCheck",
+    });
+    if (result.success) {
       setDate("");
       setDescription("");
       setSpecialist("");
@@ -60,9 +60,9 @@ const CreateEntry = ({
 
       showNotification("Entry successfully added", true);
 
-      handleAdd(entry);
-    } catch (e) {
-      showNotification(String(e), false); // TODO: improve error handling
+      handleAdd(result.data);
+    } else {
+      showNotification(result.errorMessage, false);
     }
   };
 
